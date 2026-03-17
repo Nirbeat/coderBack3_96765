@@ -2,60 +2,40 @@ import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { User } from './entities/user.entity';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import { UsersDocument } from './schema/users.schema';
 
 @Injectable()
 export class UsersService {
 
-  users: Array<User>;
+  constructor(@InjectModel(User.name) private readonly userModel: Model<UsersDocument>) {
 
-  constructor() {
-    this.users = [{
-      id: 1,
-      firstName: 'Maximiliano',
-      lastName: 'Inostroza',
-      email: 'maximiliano.inostroza@gmail.com',
-      password: '123456',
-      avatar: 'https://cdn-icons-png.flaticon.com/512/149/149071.png'
-    }, {
-      id: 2,
-      firstName: 'Maximiliano',
-      lastName: 'Martin',
-      email: 'elmaildelprofe@gmail.com',
-      password: 'abersianda',
-      avatar: 'https://cdn-icons-png.flaticon.com/512/149/149071.png'
-    }, {
-      id: 3,
-      firstName: 'Maximiliano',
-      lastName: 'Inostroza',
-      email: 'maximiliano.inostroza@gmail.com',
-      password: '123456',
-      avatar: 'https://cdn-icons-png.flaticon.com/512/149/149071.png'
-    }]
   }
   create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
+    return this.userModel.create(createUserDto);
   }
 
   findAll() {
-    return this.users;
+    return this.userModel.find({});
   }
 
   findOne(id: number) {
-    const user = this.users.find(user => user.id === id);
-    return user;
+    // const user = this.users.find(user => user.id === id);
+    // return user;
   }
 
   update(id: number, updateUserDto: UpdateUserDto) {
-    let user = this.users.find(user => user.id === id);
-    if (!user) {
-      throw new HttpException('User not found', HttpStatus.NOT_FOUND);
-    } else {
-      user.firstName = updateUserDto.firstName || user.firstName;
-      user.lastName = updateUserDto.lastName || user.lastName;
-      user.password = updateUserDto.password || user.password;
-      user.avatar = updateUserDto.avatar || user.avatar;
-    }
-    return { message: "actualizado exitosamente", user };
+    // let user = this.users.find(user => user.id === id);
+    // if (!user) {
+    //   throw new HttpException('User not found', HttpStatus.NOT_FOUND);
+    // } else {
+    //   user.firstName = updateUserDto.firstName || user.firstName;
+    //   user.lastName = updateUserDto.lastName || user.lastName;
+    //   user.password = updateUserDto.password || user.password;
+    //   user.avatar = updateUserDto.avatar || user.avatar;
+    // }
+    // return { message: "actualizado exitosamente", user };
   }
 
   remove(id: number) {
